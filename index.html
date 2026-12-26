@@ -288,15 +288,20 @@ html:lang(ko) .hero .statement strong{white-space:normal}
 
 .contact-links{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:8;display:flex;gap:8px;transition:bottom .24s ease}
 .contact-links.over-dock{bottom:calc(var(--bar) + 12px)}
-.contact-links a{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid #ffffff3d;border-radius:40px;height:44px;min-width:44px;background:#202020f5;color:#fafaf5;text-decoration:none;font-size:11px;letter-spacing:.04em;font-weight:700;box-shadow:0 4px 16px #0004;transition:background .18s,border-color .18s}
+.contact-links :is(a,button){display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid #ffffff3d;border-radius:40px;height:44px;min-width:44px;background:#202020f5;color:#fafaf5;text-decoration:none;font-size:11px;letter-spacing:.04em;font-weight:700;box-shadow:0 4px 16px #0004;transition:background .18s,border-color .18s}
 .contact-links a:first-child{padding:0 16px 0 12px}
-.contact-links a:hover,.contact-links a:focus-visible{background:#323231;border-color:var(--cream)}
+.contact-links :is(a,button):hover,.contact-links :is(a,button):focus-visible{background:#323231;border-color:var(--cream)}
 .contact-links svg{display:block;width:21px;height:21px;color:var(--cream)}
 .contact-links a:first-child svg{color:#42dd83;width:23px;height:23px}
 .footer{padding-bottom:calc(85px + env(safe-area-inset-bottom,0px))}
 html{scroll-padding-bottom:76px}
 @media(max-width:760px),(max-height:550px){.hero{padding-bottom:72px}.contact-links{right:12px}}
-@media(prefers-reduced-motion:reduce){.contact-links,.contact-links a{transition:none}}
+@media(prefers-reduced-motion:reduce){.contact-links,.contact-links :is(a,button){transition:none}}
+#copy-email{padding:0;cursor:pointer}
+#copy-notice{position:absolute;right:0;bottom:calc(100% + 9px);background:#202020;color:var(--cream);border:1px solid #ffffff35;border-radius:12px;font-size:13px;box-shadow:0 4px 16px #0005;white-space:nowrap}
+#copy-notice:not(:empty){padding:10px 14px}
+#copy-notice:empty{border:0}
+#copy-notice input{display:block;font:inherit;font-size:16px;background:#111;color:white;border:0;padding:8px;width:218px;margin-top:6px}
 </style>
 </head>
 <body>
@@ -328,9 +333,10 @@ html{scroll-padding-bottom:76px}
    <path d="M8.16 6.8c.27 0 .45.04.62.46l1.03 2.45c.1.26.04.5-.14.74l-.8 1c-.16.19-.13.37-.02.56.93 1.64 2.29 2.86 4 3.57.27.1.43.09.6-.12l1.1-1.38c.21-.25.4-.28.69-.16l2.45 1.16c.29.14.4.2.38.52-.07 1.78-1.51 2.72-3.05 2.65-2.78-.13-6.22-2.46-8.11-5.25C5.3 10.68 5.64 8.59 7 7.16c.36-.39.73-.36 1.16-.36Z"/>
   </svg><span>COTIZAR AHORA</span>
  </a>
- <a href="mailto:iriosgold@outlook.es" title="iriosgold@outlook.es">
+ <button type="button" id="copy-email" data-email="iriosgold@outlook.es">
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4.5" width="20" height="15" rx="3"/><path d="m3 6 9 7 9-7"/></svg>
- </a>
+ </button>
+ <div id="copy-notice" role="status" aria-live="polite"></div>
 </aside>
 
 <dialog id="detail" aria-labelledby="detail-title"><div class="viewer"><img class="dialog-image" id="detail-img" alt="">
@@ -1029,10 +1035,37 @@ function languageMenu(open){
 
 Object.assign(messages,{
  'COTIZAR AHORA':['GET A QUOTE','견적 문의'],
- 'Enviar correo a':['Email','이메일 보내기'],
+ 'Copiar correo':['Copy email address','이메일 주소 복사'],
+ 'Correo copiado':['Email address copied','이메일 주소를 복사했습니다'],
+ 'Copia el correo manualmente':['Copy the address manually','이메일 주소를 직접 복사하세요'],
  'Contacto':['Contact','연락처']
 });
 const quickContact=document.getElementById('quick-contact');
+const copyEmail=document.getElementById('copy-email'), notice=document.getElementById('copy-notice');
+let noticeTimer;
+copyEmail.addEventListener('click',async()=>{
+ clearTimeout(noticeTimer);
+ const address=copyEmail.dataset.email;
+ try{
+  await navigator.clipboard.writeText(address);
+ }catch{
+  const field=document.createElement('input');
+  field.readOnly=true;field.value=address;
+  field.setAttribute('aria-label',t('Copiar correo'));
+  notice.replaceChildren(t('Copia el correo manualmente'),field);
+  field.focus({preventScroll:true});field.select();
+  field.onclick=()=>field.select();
+  let copied=false;
+  try{copied=document.execCommand('copy')}catch{}
+  if(!copied){
+   field.onblur=()=>notice.replaceChildren();
+   return;
+  }
+  copyEmail.focus({preventScroll:true});
+ }
+ notice.textContent='✓ '+t('Correo copiado');
+ noticeTimer=setTimeout(()=>notice.replaceChildren(),2400);
+});
 function alignContact(){
  const bar=document.querySelector('.dock').getBoundingClientRect();
  quickContact.classList.toggle('over-dock',bar.bottom>innerHeight-75 && bar.top<innerHeight);
@@ -1044,7 +1077,9 @@ function applyLanguage(){
  quickContact.setAttribute('aria-label',t('Contacto'));
  quickContact.querySelector('span').textContent=t('COTIZAR AHORA');
  quickContact.children[0].setAttribute('aria-label',t('COTIZAR AHORA')+' · WhatsApp +593 99 235 2303');
- quickContact.children[1].setAttribute('aria-label',t('Enviar correo a')+' iriosgold@outlook.es');
+ copyEmail.title=t('Copiar correo')+' · '+copyEmail.dataset.email;
+ copyEmail.setAttribute('aria-label',copyEmail.title);
+ notice.replaceChildren();
 
  document.documentElement.lang=locale;
  for(const [el,attr,key] of staticLabels)el.setAttribute(attr,t(key));
