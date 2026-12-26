@@ -183,6 +183,15 @@ html{scroll-padding-top:var(--bar)}
 @media(prefers-reduced-motion:reduce){.print-frame img{transition:none}}
 
 .gallery.production{display:block}
+.production .shorts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));max-width:996px;justify-content:center;gap:24px 18px;margin:0 auto 44px}
+#film-heading{max-width:996px;margin:0 auto 20px;font-size:clamp(20px,3vw,28px);letter-spacing:-.035em}
+@media(max-width:740px){.production .shorts{grid-template-columns:minmax(0,360px)}#film-heading{text-align:center}}
+.shorts iframe{display:block;width:100%;aspect-ratio:9/16;border:1px solid var(--line);background:var(--black);border-radius:var(--radius)}
+.shorts a{display:flex;align-items:center;justify-content:space-between;gap:8px;color:var(--paper);text-decoration:none;padding:12px 2px;font-size:15px;font-weight:700}
+.shorts a span{color:var(--cream);font-size:12px;white-space:nowrap}
+.shorts a:is(:hover,:focus-visible){color:var(--cream)}
+.production .ref-label{color:var(--muted);font-size:13px;margin:0 0 12px}
+
 .production .areas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
 .area{display:flex;isolation:isolate;position:relative;text-align:left;align-items:flex-end;width:100%;aspect-ratio:16/9;min-height:210px;background:#202020;border:1px solid var(--line);overflow:hidden;border-radius:17px;padding:clamp(18px,2.3vw,32px)}
 .area img,.area:before{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .75s ease,opacity .7s}
@@ -379,6 +388,11 @@ body:has(#inquiry[open]){overflow:hidden}
 <output aria-live="polite" aria-atomic="true"></output></div><div class="dialog-text"><div><h2 id="detail-title"></h2><p id="detail-desc"></p></div><button class="close" id="close" aria-label="Cerrar vista">×</button></div></dialog>
 <script>
 const messages={
+'Cortometraje universitario':['Student short film','대학 단편 영화'],
+'Clip 01':['Clip 01','클립 01'],
+'Clip 02':['Clip 02','클립 02'],
+'Clip 03':['Clip 03','클립 03'],
+
  "Identidad de marca": [
   "Brand identity",
   "브랜드 아이덴티티"
@@ -1517,9 +1531,14 @@ const productionAreas=[{"name":"Audiovisual","desc":"Cortometrajes, documentales
 const software=[["Premiere Pro","https://upload.wikimedia.org/wikipedia/commons/4/40/Adobe_Premiere_Pro_CC_icon.svg"],["After Effects","https://upload.wikimedia.org/wikipedia/commons/c/cb/Adobe_After_Effects_CC_icon.svg"],["Photoshop","https://upload.wikimedia.org/wikipedia/commons/a/af/Adobe_Photoshop_CC_icon.svg"],["Illustrator","https://upload.wikimedia.org/wikipedia/commons/f/fb/Adobe_Illustrator_CC_icon.svg"],["Audition","https://upload.wikimedia.org/wikipedia/commons/0/0e/Adobe_Audition_CC_icon_%282020%29.svg"],["DaVinci Resolve","https://upload.wikimedia.org/wikipedia/commons/9/90/DaVinci_Resolve_17_logo.svg"]];
 function showProduction(){
  document.querySelector('#gallery-title').textContent=t('Producción');
- document.querySelector('#gallery-status').textContent=t('Imágenes de referencia');
+ document.querySelector('#gallery-status').textContent='@iriosxgold';
  gallery.className='gallery production';
- gallery.innerHTML=`<div class="areas"></div><section class="software"><h2>${t('Software')}</h2><ul></ul></section>`;
+ gallery.innerHTML=`<section aria-labelledby="film-heading"><h3 id="film-heading">${t('Cortometraje universitario')}</h3><div class="shorts"></div></section><p class="ref-label">${t('Imágenes de referencia')}</p><div class="areas"></div><section class="software"><h2>${t('Software')}</h2><ul></ul></section>`;
+ const clips=[["7611759994937150741","Clip 01"],["7609532162395622663","Clip 02"],["7616173283536342280","Clip 03"]];
+ gallery.querySelector('.shorts').innerHTML=clips.map(([id,label])=>
+  '<div><iframe title="'+t(label)+' · TikTok" loading="lazy" allowfullscreen src="https://www.tiktok.com/player/v1/'+id+'?autoplay=0&amp;loop=0&amp;rel=0"></iframe>'+
+  '<a href="https://www.tiktok.com/@iriosxgold/video/'+id+'" target="_blank" rel="noopener noreferrer">'+t(label)+'<span>TikTok ↗</span></a></div>'
+ ).join('');
  productionAreas.forEach((area,i)=>{
   const card=document.createElement('button');
   card.className='area'+(i===3?' fx':'');
