@@ -255,6 +255,48 @@ html:lang(ko) body{font-family:Montserrat,"Apple SD Gothic Neo","Malgun Gothic",
 html:lang(ko) .hero h1{letter-spacing:-.045em}
 html:lang(ko) .hero .statement strong{white-space:normal}
 @media(max-height:600px),(max-width:600px){.languages{top:max(8px,env(safe-area-inset-top))}.hero{padding-top:60px}}
+
+.design .archive{margin:0 0 36px;padding:0 0 32px;border:0;border-bottom:1px solid var(--line)}
+.archiveTitle{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin:0 0 18px}
+.archiveTitle small,.reelInfo{font-size:12px;color:#c9c9c4}
+.reels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.reel{display:grid;gap:7px;background:none;text-align:left;padding:0;border:0;min-width:0;align-content:start}
+.reel b{font-size:18px;margin-top:6px;letter-spacing:-.035em}
+.videoStill{position:relative;display:grid;place-items:center;aspect-ratio:16/9;width:100%;overflow:hidden;border-radius:15px;background:linear-gradient(125deg,#145b5e,#162c2e 64%,#121b1a);isolation:isolate}
+.reel:nth-child(2) .videoStill{background:linear-gradient(145deg,#524969,#1b1521)}
+.reel:nth-child(3) .videoStill{background:linear-gradient(145deg,#726637,#232219)}
+.videoStill img,.videoStill:after{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.videoStill:after{content:'';background:linear-gradient(0deg,#0007,transparent 48%,#0002);pointer-events:none}
+.fallbackName{position:absolute;left:5%;top:7%;font-size:clamp(14px,1.2vw,19px);font-weight:700;color:white}
+.timecode{position:absolute;bottom:10px;right:10px;background:#101010df;padding:4px 8px;border-radius:6px;font:600 12px Montserrat,sans-serif;z-index:1;color:white}
+.playmark{position:relative;display:grid;place-items:center;width:50px;height:50px;padding-left:3px;border-radius:50%;font-size:20px;z-index:1;backdrop-filter:blur(8px);color:#fff;background:#1119;border:1px solid #fff9;transition:background .2s,color .2s}
+:is(.reel,.launchVideo):is(:hover,:focus-visible) .playmark{background:var(--cream);color:#141414}
+#movie,.isVideo .dialog-image,.videoRail:empty,.isVideo .timecode{display:none}
+.isVideo #movie{display:block;aspect-ratio:16/9;width:100%;max-height:56vh}
+#movie iframe,#movie .launchVideo,#movie .videoStill{display:block;width:100%;height:100%;border:0;border-radius:0}
+#movie .videoStill{display:grid}
+.isVideo.playing output{display:none}
+.hasClips .dialog-text{padding:16px 22px 10px}
+.videoRail{position:relative;display:flex;gap:7px;overflow-x:auto;padding:8px 18px 16px;scrollbar-width:thin;scrollbar-color:#777 transparent}
+.videoRail button{border:1px solid #ffffff35;background:#ffffff08;padding:9px 13px;border-radius:22px;font-size:12px;white-space:nowrap}
+.videoRail button[aria-pressed=true]{color:#151515;background:var(--cream)}
+.reel:focus-visible,.videoRail button:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.viewer.playing button{opacity:.5}
+.viewer.playing button:hover{opacity:1}
+@media(max-width:720px){.reels{grid-template-columns:1fr;gap:25px}.isVideo button{width:34px;height:34px}.isVideo output{bottom:6px}.hasClips .dialog-text{padding:15px}.isVideo .playmark{width:44px;height:44px}}
+
+
+.contact-links{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:8;display:flex;gap:8px;transition:bottom .24s ease}
+.contact-links.over-dock{bottom:calc(var(--bar) + 12px)}
+.contact-links a{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid #ffffff3d;border-radius:40px;height:44px;min-width:44px;background:#202020f5;color:#fafaf5;text-decoration:none;font-size:11px;letter-spacing:.04em;font-weight:700;box-shadow:0 4px 16px #0004;transition:background .18s,border-color .18s}
+.contact-links a:first-child{padding:0 16px 0 12px}
+.contact-links a:hover,.contact-links a:focus-visible{background:#323231;border-color:var(--cream)}
+.contact-links svg{display:block;width:21px;height:21px;color:var(--cream)}
+.contact-links a:first-child svg{color:#42dd83;width:23px;height:23px}
+.footer{padding-bottom:calc(85px + env(safe-area-inset-bottom,0px))}
+html{scroll-padding-bottom:76px}
+@media(max-width:760px),(max-height:550px){.hero{padding-bottom:72px}.contact-links{right:12px}}
+@media(prefers-reduced-motion:reduce){.contact-links,.contact-links a{transition:none}}
 </style>
 </head>
 <body>
@@ -279,6 +321,18 @@ html:lang(ko) .hero .statement strong{white-space:normal}
 <section aria-labelledby="gallery-title"><div class="gallery-header"><h2 id="gallery-title">Diseño</h2><small id="gallery-status">Muestras visuales provisionales</small></div><div class="gallery" id="gallery" aria-live="polite"></div><noscript>Activa JavaScript para navegar por las categorías y abrir la galería.</noscript></section>
 <footer class="footer"><p>LATA Studio by Irios Gold</p><small>Redes sociales · enlaces pendientes</small></footer></div>
 </main>
+<aside class="contact-links over-dock" id="quick-contact">
+ <a href="https://wa.me/593992352303" target="_blank" rel="noopener noreferrer" title="WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+   <path fill-rule="evenodd" d="M12 1a11 11 0 0 0-9.55 16.46L1 23l5.67-1.48A11 11 0 1 0 12 1Zm0 1.9a9.1 9.1 0 1 1-5.05 16.68l-3.32.88.89-3.24A9.1 9.1 0 0 1 12 2.9Z"/>
+   <path d="M8.16 6.8c.27 0 .45.04.62.46l1.03 2.45c.1.26.04.5-.14.74l-.8 1c-.16.19-.13.37-.02.56.93 1.64 2.29 2.86 4 3.57.27.1.43.09.6-.12l1.1-1.38c.21-.25.4-.28.69-.16l2.45 1.16c.29.14.4.2.38.52-.07 1.78-1.51 2.72-3.05 2.65-2.78-.13-6.22-2.46-8.11-5.25C5.3 10.68 5.64 8.59 7 7.16c.36-.39.73-.36 1.16-.36Z"/>
+  </svg><span>COTIZAR AHORA</span>
+ </a>
+ <a href="mailto:iriosgold@outlook.es" title="iriosgold@outlook.es">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4.5" width="20" height="15" rx="3"/><path d="m3 6 9 7 9-7"/></svg>
+ </a>
+</aside>
+
 <dialog id="detail" aria-labelledby="detail-title"><div class="viewer"><img class="dialog-image" id="detail-img" alt="">
 <button type="button" aria-label="Imagen anterior"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
 <button type="button" aria-label="Imagen siguiente"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
@@ -972,7 +1026,26 @@ function languageMenu(open){
  languageList.hidden=!open;
  toggle.setAttribute('aria-expanded',String(open));
 }
+
+Object.assign(messages,{
+ 'COTIZAR AHORA':['GET A QUOTE','견적 문의'],
+ 'Enviar correo a':['Email','이메일 보내기'],
+ 'Contacto':['Contact','연락처']
+});
+const quickContact=document.getElementById('quick-contact');
+function alignContact(){
+ const bar=document.querySelector('.dock').getBoundingClientRect();
+ quickContact.classList.toggle('over-dock',bar.bottom>innerHeight-75 && bar.top<innerHeight);
+}
+window.addEventListener('scroll',alignContact,{passive:true});
+window.addEventListener('resize',alignContact);
+alignContact();
 function applyLanguage(){
+ quickContact.setAttribute('aria-label',t('Contacto'));
+ quickContact.querySelector('span').textContent=t('COTIZAR AHORA');
+ quickContact.children[0].setAttribute('aria-label',t('COTIZAR AHORA')+' · WhatsApp +593 99 235 2303');
+ quickContact.children[1].setAttribute('aria-label',t('Enviar correo a')+' iriosgold@outlook.es');
+
  document.documentElement.lang=locale;
  for(const [el,attr,key] of staticLabels)el.setAttribute(attr,t(key));
  toggle.querySelector('span').textContent=locale.slice(0,2).toUpperCase();
@@ -1121,9 +1194,124 @@ const extraPhotos={
 };
 const viewer=dialog.querySelector('.viewer'), frame=viewer.querySelector('img'), counter=viewer.querySelector('output');
 let slides=[], position=0, touchStart=null;
+const archive={
+ 'Ilustración digital':[
+ ['nOOvEEVxz-w','Chapulete','SpeedPaint','3:42'],
+ ['gZ769k-2gJ8','AuronPlay','Illustrator','3:44'],
+ ['m977wlEC17M','Dobla2 · El Cabeza de Gato','Illustrator','3:43'],
+ ['Ixg1rzYAVUM','La Casa de Papel','Affinity Designer','4:53'],
+ ['t4I-_n-yWOo','Deadpool','Affinity Photo','8:24']],
+ 'Retoque y fotomontaje':[['lPsdWQIxsdI','Montaje en Photoshop','Photoshop','3:45']],
+ 'Gráfica textil':[['SRehY9UakxM','Mockup de camiseta','Photoshop','2:18']]
+};
+Object.assign(messages,{
+ 'Montaje en Photoshop':['Photoshop composite','포토샵 사진 합성'],
+ 'Mockup de camiseta':['T-shirt mockup','티셔츠 목업'],
+ 'Archivo creativo':['Creative archive','창작 아카이브'],
+ 'Proceso creativo':['Creative process','제작 과정'],
+ 'Ver en YouTube':['Watch on YouTube','YouTube에서 보기'],
+ 'Reproducir':['Play','재생'],
+ 'Foto anterior':['Previous photo','이전 사진'],
+ 'Anterior':['Previous','이전'],
+ 'Siguiente':['Next','다음'],
+});
+const watchURL=id=>'https://www.youtube.com/watch?v='+id;
+function thumbnail(clip){
+ const [id,name,tool,duration]=clip;
+ const el=document.createElement('span');
+ el.className='videoStill';
+ el.innerHTML='<span class="fallbackName"></span><img alt="" loading="lazy"><span class="timecode"></span><span class="playmark" aria-hidden="true">▶</span>';
+ el.querySelector('.fallbackName').textContent=t(name);
+ el.querySelector('.timecode').textContent=duration;
+ const img=el.querySelector('img');
+ img.onerror=()=>img.remove();
+ img.src='https://i.ytimg.com/vi/'+id+'/hqdefault.jpg';
+ return el;
+}
+function renderArchive(root){
+ root.innerHTML='<div class="archiveTitle"><h2></h2><small></small></div><div class="reels"></div>';
+ root.querySelector('h2').textContent=t('Proceso creativo');
+ root.querySelector('small').textContent=t('Archivo creativo')+' · Irios Gold';
+ for(const [category,clips] of Object.entries(archive)){
+  const p=designServices.find(entry=>entry.title===category);
+  const button=document.createElement('button');
+  button.className='reel';
+  button.innerHTML='<b></b><span class="reelInfo"></span>';
+  button.prepend(thumbnail(clips[0]));
+  button.querySelector('b').textContent=t(category);
+  button.querySelector('.reelInfo').textContent=t(clips[0][1])+' · '+clips.length+' ▶';
+  button.onclick=()=>openViewer(button,p,p.src+'?auto=format&fit=max&w=960&q=82',true);
+  root.querySelector('.reels').append(button);
+ }
+}
+const movie=document.createElement('div');
+movie.id='movie';
+viewer.prepend(movie);
+const rail=document.createElement('div');
+rail.className='videoRail';
+dialog.append(rail);
+function stopClip(){
+ movie.replaceChildren();viewer.classList.remove('playing');
+ viewer.classList.remove('isVideo');
+ rail.replaceChildren();
+ dialog.classList.remove('hasClips');
+}
+dialog.addEventListener('close',stopClip);
+function prepareMedia(slide){
+ stopClip();
+ if(!slides.some(s=>s.clip)){
+ const buttons=viewer.querySelectorAll('button');
+ buttons[0].setAttribute('aria-label',t('Imagen anterior'));buttons[1].setAttribute('aria-label',t('Imagen siguiente'));return;
+}
+ dialog.classList.add('hasClips');
+ const arrows=viewer.querySelectorAll('button');
+ arrows[0].setAttribute('aria-label',t('Anterior'));
+ arrows[1].setAttribute('aria-label',t('Siguiente'));
+ slides.forEach((s,i)=>{
+  const b=document.createElement('button');
+  b.setAttribute('aria-pressed',String(position===i));
+  b.textContent=s.clip?'▶ '+t(s.clip[1]):'▧ '+(i+1);
+  b.setAttribute('aria-label',s.clip?t(s.clip[1]):t(s.title)+' '+(i+1));
+  b.onclick=()=>{showSlide(i-position);rail.children[i].focus({preventScroll:true})};
+  rail.append(b);
+ });
+ const current=rail.children[position];
+ rail.scrollLeft=current.offsetLeft-rail.offsetWidth/2+current.offsetWidth/2;
+}
+function showClip(slide){
+ const [id,name,tool,duration]=slide.clip;
+ viewer.classList.add('isVideo');
+ frame.onerror=null;
+ counter.textContent=(position+1)+' / '+slides.length;
+ dialog.querySelector('#detail-title').textContent=t(name);
+ const d=dialog.querySelector('#detail-desc');
+ const link=document.createElement('a');
+ link.href=watchURL(id);link.target='_blank';link.rel='noopener';
+ link.textContent=t('Ver en YouTube')+' ↗';
+ d.replaceChildren(t(slide.title)+' · '+tool+' · '+duration,document.createElement('br'),link);
+ const play=link.cloneNode(false);
+ play.className='launchVideo';play.setAttribute('aria-label',t('Reproducir')+' · '+t(name));
+ play.append(thumbnail(slide.clip));
+ if(/^https?:$/.test(location.protocol)){
+  play.onclick=e=>{
+   e.preventDefault();
+   const player=document.createElement('iframe');
+   player.title=t(name);player.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';
+   player.referrerPolicy='strict-origin-when-cross-origin';
+   player.src='https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&playsinline=1&rel=0';
+   movie.replaceChildren(player);
+   viewer.classList.add('playing');
+  };
+ }
+ movie.append(play);
+}
+
 function showSlide(step){
  position=(position+step+slides.length)%slides.length;
  const slide=slides[position], zoom=!!slide.detail;
+ prepareMedia(slide);
+ if(slide.clip){showClip(slide);return}
+ dialog.querySelector('#detail-title').textContent=t(slides[0].title);
  frame.classList.remove('appear');
  frame.classList.toggle('zoom',zoom);
  frame.alt=t(slide.title)+(zoom?' · '+t('Detalle'):'');
@@ -1145,7 +1333,7 @@ function credit(slide){
  a.textContent=locale==='ko'?'참고 사진 · '+author+' (Unsplash)':locale==='en'?'Reference photo by '+author+' on Unsplash':'Foto de referencia de '+author+' en Unsplash';
  d.append(document.createElement('br'),a);
 }
-function openViewer(trigger,p,src){
+function openViewer(trigger,p,src,startVideo=false){
  lastTrigger=trigger;
  const title=p.title||p.name;
  dialog.querySelector('#detail-title').textContent=t(title);
@@ -1158,7 +1346,11 @@ function openViewer(trigger,p,src){
    for(const photo of extraPhotos[title]||[])slides.push({...photo,title,src:photo.src+'?auto=format&fit=max&w=1400&q=84'});
  }
  if(slides.length===1)slides.push({...first,detail:true,src:p.src?.startsWith('https://images.unsplash.com/')?p.src+'?auto=format&fit=max&w=2000&q=90':src});
- position=0;showSlide(0);dialog.showModal();dialog.scrollTop=0;
+ const count=slides.length;
+ for(const clip of archive[title]||[])slides.push({clip,title});
+ position=startVideo?count:0;showSlide(0);dialog.showModal();dialog.scrollTop=0;
+ if(rail.children[position])rail.scrollLeft=rail.children[position].offsetLeft-rail.offsetWidth/2+rail.children[position].offsetWidth/2;
+ if(slides[position].clip)movie.querySelector('a').focus({preventScroll:true});
 }
 viewer.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>showSlide(i?1:-1));
 dialog.addEventListener('keydown',e=>{
@@ -1275,13 +1467,14 @@ function showDesign(){
  document.querySelector('#gallery-status').textContent=t('Servicios e imágenes de referencia');
  gallery.className='gallery design';
  gallery.innerHTML=`<div class="design-tabs" role="group" aria-label="${t('Filtrar servicios')}"></div>
- <div class="design-grid"></div>
+ <section class="archive"></section><div class="design-grid"></div>
  <section><h2>${t('Identidad de LATA')}</h2><div class="brand-grid"></div></section>
  <section><h2>${t('Preparación de archivos')}</h2>
  <details><summary>${t('Imprenta y gran formato')}</summary><p>${t('Para preparar el arte necesitamos las medidas finales, el soporte y las indicaciones de la imprenta. Ajustamos el perfil de color, la resolución y los sangrados antes de exportar el PDF.')}</p></details>
  <details><summary>${t('Vectorización, corte y grabado')}</summary><p>${t('Redibujamos el arte en curvas, cerramos contornos y separamos corte y grabado. El formato y el grosor mínimo dependen del material y de la máquina.')}</p></details>
  <details><summary>${t('Web y redes sociales')}</summary><p>${t('Exportamos en RGB con las dimensiones de cada plataforma. Usamos SVG para gráficos escalables, PNG para transparencias y JPG o WebP para fotografías.')}</p></details></section>
  <section class="software"><h2>${t('Software')}</h2><ul></ul></section>`;
+ renderArchive(gallery.querySelector('.archive'));
  const tabs=gallery.querySelector('.design-tabs'),grid=gallery.querySelector('.design-grid');
 
 
@@ -1292,6 +1485,8 @@ function showDesign(){
 
 
  function filter(index){selectedFilter=index;
+   const block=gallery.querySelector('.archive');
+   block.hidden=index!==0&&index!==5;
    Array.from(tabs.children).forEach((b,i)=>b.setAttribute('aria-pressed',String(i===index)));
    grid.replaceChildren();
    for(const p of designServices){
@@ -1324,6 +1519,7 @@ function showDesign(){
 }
 function drawGallery(){gallery.classList.remove('design','prints','production');if(active==='Diseño'){showDesign();return;}if(active==='Producción'){showProduction();return;}if(active==='Impresión 3D'){printPortfolio();return;}document.querySelector('#gallery-title').textContent=t(active);gallery.replaceChildren();const keys=content[active]||[];gallery.classList.toggle('empty',!keys.length);document.querySelector('#gallery-status').textContent=t(keys.length?'Muestras visuales provisionales':'Pendiente de contenido');if(!keys.length){const empty=document.createElement('div');empty.className='empty-note';const h=document.createElement('h3');h.textContent=t(active);const p=document.createElement('p');p.textContent=t(emptyMessages[active]);empty.append(h,p);gallery.append(empty);return;}for(const i of keys){const item=items[i],button=document.createElement('button');button.className='tile '+item.class;button.setAttribute('aria-label',actionLabel('Ver',item.title));const img=document.createElement('img');img.src=item.src;img.alt=t(item.title);const caption=document.createElement('div');caption.className='tile-caption';const title=document.createElement('span'),small=document.createElement('small'),b=document.createElement('b');small.textContent=t(item.type);b.textContent=t(item.title);title.append(small,b);const icon=document.createElement('span');icon.className='expand';icon.textContent='↗';icon.setAttribute('aria-hidden','true');caption.append(title,icon);button.append(img,caption);button.onclick=()=>openViewer(button,item,item.src);gallery.append(button)}}
 prev.addEventListener('click',()=>{start=(start+sections.length-groupSize)%sections.length;drawNav()});next.addEventListener('click',()=>{start=(start+groupSize)%sections.length;drawNav()});document.querySelector('#close').addEventListener('click',()=>dialog.close());dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close()});dialog.addEventListener('close',()=>lastTrigger?.focus());applyLanguage();
+
 </script>
 </body>
 </html>
