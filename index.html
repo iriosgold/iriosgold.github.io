@@ -202,6 +202,31 @@ html{scroll-padding-top:var(--bar)}
 .software img{margin:0 auto 11px;width:54px;height:54px;object-fit:contain}
 @media(max-width:760px){.production .areas{grid-template-columns:1fr;gap:14px}.software ul{grid-template-columns:repeat(3,1fr)}.software img{width:44px;height:44px}.software li{font-size:12px}.area small{font-size:13px}.area .expand{margin-left:auto}.area{gap:8px}}
 @media(prefers-reduced-motion:reduce){.area img,.area .wave{transition:none}.area:is(:hover,:focus-visible) .wave i{animation:none}.area:hover img,.area:focus-visible img,.area.fx:is(:hover,:focus-visible) img{transform:none}}
+
+.gallery.design{display:block}
+.gallery-header:has(+.design) h2,.design h2{font-size:clamp(25px,3vw,36px);letter-spacing:-.045em;line-height:1.15;margin:0}
+.design-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0}
+.design-tabs button{border-radius:30px;border:1px solid #ffffff38;background:transparent;padding:9px 15px;font-size:13px;font-weight:600}
+.design-tabs button:hover{border-color:var(--teal)}
+.design-tabs [aria-pressed=true]{background:var(--cream);color:var(--coal)}
+.design-grid,.brand-grid{display:grid;gap:32px 20px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.design .print-frame{aspect-ratio:16/10}
+.design .own img{object-fit:contain}
+.design .own{background:#232322}
+.design .print-name{font-size:19px;margin-top:14px}
+.design .print-card:hover .print-name{color:var(--cream)}
+.design section{border-top:1px solid var(--line);margin-top:44px;padding-top:32px}
+.design .brand-grid{grid-template-columns:repeat(4,minmax(0,1fr));margin-top:22px;gap:14px}
+.brand-grid img{width:100%;aspect-ratio:1;object-fit:contain;background:#232322;border-radius:14px}
+.brand-grid button{padding:0;border:0;background:none;align-self:start;text-align:left;font-size:13px}
+.brand-grid span{display:block;margin-top:10px}
+.design details{border-bottom:1px solid var(--line);padding:16px 0}
+.design summary{font-weight:700;cursor:pointer}
+.design details p{margin:9px 0 0;max-width:75ch;color:#ccc}
+.design .software ul{grid-template-columns:repeat(2,1fr);max-width:300px}
+.design .software h2{font-size:21px;margin-bottom:22px}
+@media(max-width:920px){.design-grid,.design .brand-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.design-grid{grid-template-columns:1fr;gap:24px}.design-tabs{gap:6px;margin:18px 0}.design-tabs button{font-size:12px;padding:9px 12px}.design .print-note{font-size:14px}.design .print-name{font-size:18px}.gallery-header:has(+.design){align-items:center;flex-wrap:wrap}}
 </style>
 </head>
 <body>
@@ -320,7 +345,60 @@ function showProduction(){
   li.append(logo,name);gallery.querySelector('.software ul').append(li);
  }
 }
-function drawGallery(){gallery.classList.remove('prints','production');if(active==='Producción'){showProduction();return;}if(active==='Impresión 3D'){printPortfolio();return;}document.querySelector('#gallery-title').textContent=active;gallery.replaceChildren();const keys=content[active]||[];gallery.classList.toggle('empty',!keys.length);document.querySelector('#gallery-status').textContent=keys.length?'Muestras visuales provisionales':'Pendiente de contenido';if(!keys.length){const empty=document.createElement('div');empty.className='empty-note';const h=document.createElement('h3');h.textContent=active;const p=document.createElement('p');p.textContent=emptyMessages[active];empty.append(h,p);gallery.append(empty);return;}for(const i of keys){const item=items[i],button=document.createElement('button');button.className='tile '+item.class;button.setAttribute('aria-label','Ver '+item.title);const img=document.createElement('img');img.src=item.src;img.alt=item.title;const caption=document.createElement('div');caption.className='tile-caption';const title=document.createElement('span'),small=document.createElement('small'),b=document.createElement('b');small.textContent=item.type;b.textContent=item.title;title.append(small,b);const icon=document.createElement('span');icon.className='expand';icon.textContent='↗';icon.setAttribute('aria-hidden','true');caption.append(title,icon);button.append(img,caption);button.addEventListener('click',()=>{lastTrigger=button;const image=document.querySelector('#detail-img');image.src=item.src;image.alt=item.title;document.querySelector('#detail-title').textContent=item.title;document.querySelector('#detail-desc').textContent=item.desc;dialog.showModal();});gallery.append(button)}}
+const designServices=[{"cat":0,"title":"Identidad de marca","short":"Logotipos, rediseño y manuales de marca.","desc":"Definimos el símbolo, las versiones del logo, la paleta y las tipografías. El manual muestra cómo aplicarlos en fondos claros, oscuros y a una tinta.","asset":0},{"cat":1,"title":"Empaques y etiquetas","short":"Cajas, envolturas y etiquetas de producto.","desc":"Organizamos la información por caras y adaptamos el diseño al troquel, con zonas de corte, pliegue y sangrado.","url":"https://unsplash.com/photos/unfolded-cardboard-box-with-daylight-branding-ICye2BEBN9s","src":"https://images.unsplash.com/photo-1771255217872-99fe6c876e45","by":"Annie Spratt"},{"cat":2,"title":"Letreros y fachadas","short":"Letras corpóreas, neón y señalética.","desc":"Estudiamos la lectura a distancia, el contraste y los espesores de trazo. Preparamos una simulación sobre la fachada y planos a escala.","url":"https://unsplash.com/photos/a-store-front-with-a-neon-sign-above-it-mIbG3cxgyRo","src":"https://images.unsplash.com/photo-1734055995662-de9e08b05793","by":"Jahanzeb Ahsan"},{"cat":3,"title":"Redes sociales","short":"Carruseles, historias y portadas de video.","desc":"Creamos una línea gráfica para publicaciones y anuncios. Adaptamos cada composición a los formatos vertical, cuadrado y horizontal.","url":"https://unsplash.com/photos/smartphone-on-tripod-displaying-social-media-next-to-a-laptop-9EeEqiQrmq0","src":"https://images.unsplash.com/photo-1781606989289-c0b535eac348","by":"Detail .co"},{"cat":4,"title":"Ilustración digital","short":"Personajes, iconos y patrones originales.","desc":"Del boceto a la composición final, definimos estilo, paleta y nivel de detalle según el tamaño de reproducción.","url":"https://unsplash.com/photos/artist-works-on-a-digital-tablet-in-her-studio-GTYPaQyspYA","src":"https://images.unsplash.com/photo-1744686909434-fd158fca1c35","by":"TourBox"},{"cat":1,"title":"Diseño editorial","short":"Catálogos, revistas, menús y folletos.","desc":"Ordenamos texto, precios e imágenes mediante una retícula y una jerarquía tipográfica adaptada a lectura impresa o digital.","url":"https://unsplash.com/photos/open-magazine-with-colorful-illustrations-on-table-acI9QaH9yZE","src":"https://images.unsplash.com/photo-1764002673517-fe61da14dc6e","by":"Esra Afşar"},{"cat":2,"title":"Rotulación vehicular","short":"Vinilos para autos, furgonetas y flotas.","desc":"Ajustamos cada lateral y la vista posterior a las medidas del vehículo. Consideramos cortes de puertas, manijas y curvas de la carrocería.","url":"https://unsplash.com/photos/a-van-covered-in-stickers-parked-on-the-side-of-the-road-DyzfvmGG1_k","src":"https://images.unsplash.com/photo-1671039306094-b3f046b30fcd","by":"Roger Starnes Sr"},{"cat":0,"title":"Papelería corporativa","short":"Tarjetas, carpetas y hojas membretadas.","desc":"Aplicamos la identidad a piezas de uso cotidiano con variantes para impresión y documentos digitales.","url":"https://unsplash.com/photos/a-pair-of-business-cards-sitting-on-top-of-a-marble-counter-6nEQKmu0tFo","src":"https://images.unsplash.com/photo-1718670013921-2f144aba173a","by":"Julian Tong"},{"cat":3,"title":"Diseño de interfaces","short":"Pantallas para sitios web y aplicaciones.","desc":"Organizamos el recorrido del usuario y diseñamos pantallas, componentes y estados para escritorio y celular.","url":"https://unsplash.com/photos/graphical-user-interface-website-rNch8104dkE","src":"https://images.unsplash.com/photo-1659479749989-8f6b3387dff9","by":"2H Media"},{"cat":1,"title":"Afiches y campañas","short":"Carteles, volantes y piezas promocionales.","desc":"Definimos una imagen principal y una jerarquía para el mensaje, la fecha y la llamada a la acción. Luego adaptamos el arte a cada soporte.","url":"https://unsplash.com/photos/colorful-art-exhibition-posters-displayed-on-a-wall-lYOB9sMQMI0","src":"https://images.unsplash.com/photo-1782879427875-b227ef6df6ba","by":"Declan Sun"},{"cat":2,"title":"Publicidad exterior","short":"Vallas, lonas y banners de gran formato.","desc":"Priorizamos los mensajes que se pueden leer en pocos segundos. Ajustamos escala, resolución y márgenes al sistema de montaje.","url":"https://unsplash.com/photos/a-city-street-with-many-billboards-myh2-RWHVY8","src":"https://images.unsplash.com/photo-1659408397189-3e6f758873c4","by":"Rocío Perera"},{"cat":0,"title":"Punto de venta","short":"Exhibidores, stands y habladores.","desc":"Ubicamos producto, precio y marca según el recorrido del cliente. Proyectamos las aplicaciones gráficas sobre las medidas del mueble.","url":"https://unsplash.com/photos/retail-display-with-products-and-shelving-ea_703_mEQg","src":"https://images.unsplash.com/photo-1746723391801-1a24f7a57730","by":"SumUp"},{"cat":4,"title":"Retoque y fotomontaje","short":"Fotografía de producto y composiciones.","desc":"Recortamos, corregimos color e integramos imágenes cuidando la perspectiva, las sombras y la dirección de la luz.","url":"https://unsplash.com/photos/person-editing-photo-on-computer-SL5d_8ywAAA","src":"https://images.unsplash.com/photo-1487537708572-3c850b5e856e","by":"Glenn Carstens-Peters"},{"cat":3,"title":"Sistemas gráficos","short":"Plantillas, presentaciones y recursos de marca.","desc":"Construimos familias de composiciones con reglas de color, tipografía e imagen para mantener una identidad reconocible en distintos canales.","asset":7},{"cat":4,"title":"Gráfica textil","short":"Estampados, uniformes y merchandising.","desc":"Adaptamos los motivos a la prenda, al área de impresión y a la técnica elegida, desde serigrafía hasta sublimación.","url":"https://unsplash.com/photos/assorted-colored-printed-crew-neck-t-shirts-yT9TVMtK8jY","src":"https://images.unsplash.com/photo-1579118515108-1afbb1f9128f","by":"Stephen Gibbs"}];
+function showDesign(){
+ document.querySelector('#gallery-title').textContent='Diseño gráfico';
+ document.querySelector('#gallery-status').textContent='Servicios e imágenes de referencia';
+ gallery.className='gallery design';
+ gallery.innerHTML=`<div class="design-tabs" role="group" aria-label="Filtrar servicios"></div>
+ <div class="design-grid"></div>
+ <section><h2>Identidad de LATA</h2><div class="brand-grid"></div></section>
+ <section><h2>Preparación de archivos</h2>
+ <details><summary>Imprenta y gran formato</summary><p>Para preparar el arte necesitamos las medidas finales, el soporte y las indicaciones de la imprenta. Ajustamos el perfil de color, la resolución y los sangrados antes de exportar el PDF.</p></details>
+ <details><summary>Vectorización, corte y grabado</summary><p>Redibujamos el arte en curvas, cerramos contornos y separamos corte y grabado. El formato y el grosor mínimo dependen del material y de la máquina.</p></details>
+ <details><summary>Web y redes sociales</summary><p>Exportamos en RGB con las dimensiones de cada plataforma. Usamos SVG para gráficos escalables, PNG para transparencias y JPG o WebP para fotografías.</p></details></section>
+ <section class="software"><h2>Software</h2><ul></ul></section>`;
+ const tabs=gallery.querySelector('.design-tabs'),grid=gallery.querySelector('.design-grid');
+ function openDesign(b,p,src){
+   lastTrigger=b;
+   const image=document.querySelector('#detail-img');image.src=src;image.alt=p.title;
+   document.querySelector('#detail-title').textContent=p.title;
+   const desc=document.querySelector('#detail-desc');desc.textContent=p.desc;
+   if(p.url){const link=document.createElement('a');link.target='_blank';link.rel='noopener';link.href=p.url;link.textContent='Foto de referencia de '+p.by+' en Unsplash';desc.append(document.createElement('br'),link)}
+   dialog.showModal();
+ }
+ function filter(index){
+   Array.from(tabs.children).forEach((b,i)=>b.setAttribute('aria-pressed',String(i===index)));
+   grid.replaceChildren();
+   for(const p of designServices){
+    if(index && p.cat!==index-1)continue;
+    const b=document.createElement('button');b.className='print-card';
+    b.innerHTML='<span class="print-frame"><img alt=""></span><b class="print-name">'+p.title+'<span aria-hidden="true">↗</span></b><span class="print-note">'+p.short+'</span>';
+    const img=b.querySelector('img');
+    if(p.src){
+      img.onerror=()=>{img.onerror=null;img.src=p.src};
+      img.src=p.src+'?auto=format&fit=max&w=960&q=82';
+    }else{img.parentElement.classList.add('own');img.src=items[p.asset].src}
+    b.onclick=()=>openDesign(b,p,img.src);
+    grid.append(b);
+   }
+ }
+ ['Todo','Marca y punto de venta','Impresos y empaques','Rotulación','Digital','Ilustración y retoque'].forEach((name,i)=>{
+   const b=document.createElement('button');b.textContent=name;b.onclick=()=>filter(i);tabs.append(b);
+ });
+ filter(0);
+ for(const i of [0,2,4,7]){
+   const item=items[i],b=document.createElement('button');
+   b.innerHTML='<img alt=""><span>'+item.title+' ↗</span>';
+   b.querySelector('img').src=item.src;b.onclick=()=>openDesign(b,item,item.src);
+   gallery.querySelector('.brand-grid').append(b);
+ }
+ for(const [name,url] of [software[3],software[2]]){
+   const li=document.createElement('li'),img=document.createElement('img');
+   img.alt='';img.src=url;li.append(img,name);gallery.querySelector('.software ul').append(li);
+ }
+}
+function drawGallery(){gallery.classList.remove('design','prints','production');if(active==='Diseño'){showDesign();return;}if(active==='Producción'){showProduction();return;}if(active==='Impresión 3D'){printPortfolio();return;}document.querySelector('#gallery-title').textContent=active;gallery.replaceChildren();const keys=content[active]||[];gallery.classList.toggle('empty',!keys.length);document.querySelector('#gallery-status').textContent=keys.length?'Muestras visuales provisionales':'Pendiente de contenido';if(!keys.length){const empty=document.createElement('div');empty.className='empty-note';const h=document.createElement('h3');h.textContent=active;const p=document.createElement('p');p.textContent=emptyMessages[active];empty.append(h,p);gallery.append(empty);return;}for(const i of keys){const item=items[i],button=document.createElement('button');button.className='tile '+item.class;button.setAttribute('aria-label','Ver '+item.title);const img=document.createElement('img');img.src=item.src;img.alt=item.title;const caption=document.createElement('div');caption.className='tile-caption';const title=document.createElement('span'),small=document.createElement('small'),b=document.createElement('b');small.textContent=item.type;b.textContent=item.title;title.append(small,b);const icon=document.createElement('span');icon.className='expand';icon.textContent='↗';icon.setAttribute('aria-hidden','true');caption.append(title,icon);button.append(img,caption);button.addEventListener('click',()=>{lastTrigger=button;const image=document.querySelector('#detail-img');image.src=item.src;image.alt=item.title;document.querySelector('#detail-title').textContent=item.title;document.querySelector('#detail-desc').textContent=item.desc;dialog.showModal();});gallery.append(button)}}
 prev.addEventListener('click',()=>{start=(start+sections.length-groupSize)%sections.length;drawNav()});next.addEventListener('click',()=>{start=(start+groupSize)%sections.length;drawNav()});document.querySelector('#close').addEventListener('click',()=>dialog.close());dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close()});dialog.addEventListener('close',()=>lastTrigger?.focus());drawNav();drawGallery();
 </script>
 </body>
