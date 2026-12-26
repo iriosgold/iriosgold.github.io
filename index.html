@@ -176,6 +176,32 @@ html{scroll-padding-top:var(--bar)}
 @media(max-width:940px){.prints .print-grid,.filament-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:590px){.prints .print-grid{gap:22px 10px}.print-frame{aspect-ratio:4/5}.print-frame small{bottom:7px;right:7px;padding:4px 7px;font-size:10px}.print-name{font-size:15px}.print-note{font-size:12px}.filament-grid{grid-template-columns:1fr;gap:10px}.filament-grid article{padding:17px}.prints h2{margin-top:32px;padding-top:24px}}
 @media(prefers-reduced-motion:reduce){.print-frame img{transition:none}}
+
+.gallery.production{display:block}
+.production .areas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.area{display:flex;isolation:isolate;position:relative;text-align:left;align-items:flex-end;width:100%;aspect-ratio:16/9;min-height:210px;background:#202020;border:1px solid var(--line);overflow:hidden;border-radius:17px;padding:clamp(18px,2.3vw,32px)}
+.area img,.area:before{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .75s ease,opacity .7s}
+.area:before{content:"";z-index:-1;background:linear-gradient(0deg,#050505f2,rgba(5,5,5,.58) 36%,transparent 85%)}
+.area:hover img,.area:focus-visible img{transform:scale(1.07)}
+.area strong{display:block;font-size:clamp(24px,2.7vw,36px);letter-spacing:-.045em;line-height:1.12}
+.area small{display:block;font-size:14px;color:#f5f4ef;line-height:1.4;margin-top:8px}
+.area .expand{margin-left:auto;align-self:flex-end}
+.area:hover .expand,.area:focus-visible .expand{background:var(--cream);color:#161616}
+.area .second{opacity:0}
+.area:is(:hover,:focus-visible) .second{opacity:1}
+.area .wave{position:absolute;top:32%;left:50%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:4px;height:56px;opacity:0;transition:opacity .25s}
+.area .wave i{width:3px;height:100%;background:var(--cream);border-radius:4px;transform:scaleY(.2)}
+.area:is(:hover,:focus-visible) .wave{opacity:1}
+.area:is(:hover,:focus-visible) .wave i{animation:levels .72s ease-in-out infinite alternate}
+@keyframes levels{to{transform:scaleY(1)}}
+.area.fx:is(:hover,:focus-visible) img{transform:scale(1.22) rotate(-6deg)}
+.production .software{margin-top:44px;padding-top:26px;border-top:1px solid var(--line)}
+.software h2{text-align:center;font-size:21px;letter-spacing:-.03em;margin:0 0 25px}
+.software ul{list-style:none;padding:0;margin:0 auto;display:grid;grid-template-columns:repeat(6,1fr);max-width:940px;gap:24px 8px}
+.software li{text-align:center;font-size:13px;font-weight:600;line-height:1.35}
+.software img{margin:0 auto 11px;width:54px;height:54px;object-fit:contain}
+@media(max-width:760px){.production .areas{grid-template-columns:1fr;gap:14px}.software ul{grid-template-columns:repeat(3,1fr)}.software img{width:44px;height:44px}.software li{font-size:12px}.area small{font-size:13px}.area .expand{margin-left:auto}.area{gap:8px}}
+@media(prefers-reduced-motion:reduce){.area img,.area .wave{transition:none}.area:is(:hover,:focus-visible) .wave i{animation:none}.area:hover img,.area:focus-visible img,.area.fx:is(:hover,:focus-visible) img{transform:none}}
 </style>
 </head>
 <body>
@@ -260,7 +286,41 @@ function printPortfolio(){
   gallery.querySelector('.filament-grid').append(card);
  }
 }
-function drawGallery(){gallery.classList.remove('prints');if(active==='Impresión 3D'){printPortfolio();return;}document.querySelector('#gallery-title').textContent=active;gallery.replaceChildren();const keys=content[active]||[];gallery.classList.toggle('empty',!keys.length);document.querySelector('#gallery-status').textContent=keys.length?'Muestras visuales provisionales':'Pendiente de contenido';if(!keys.length){const empty=document.createElement('div');empty.className='empty-note';const h=document.createElement('h3');h.textContent=active;const p=document.createElement('p');p.textContent=emptyMessages[active];empty.append(h,p);gallery.append(empty);return;}for(const i of keys){const item=items[i],button=document.createElement('button');button.className='tile '+item.class;button.setAttribute('aria-label','Ver '+item.title);const img=document.createElement('img');img.src=item.src;img.alt=item.title;const caption=document.createElement('div');caption.className='tile-caption';const title=document.createElement('span'),small=document.createElement('small'),b=document.createElement('b');small.textContent=item.type;b.textContent=item.title;title.append(small,b);const icon=document.createElement('span');icon.className='expand';icon.textContent='↗';icon.setAttribute('aria-hidden','true');caption.append(title,icon);button.append(img,caption);button.addEventListener('click',()=>{lastTrigger=button;const image=document.querySelector('#detail-img');image.src=item.src;image.alt=item.title;document.querySelector('#detail-title').textContent=item.title;document.querySelector('#detail-desc').textContent=item.desc;dialog.showModal();});gallery.append(button)}}
+const productionAreas=[{"name":"Audiovisual","desc":"Cortometrajes, documentales y videoclips.","src":"https://images.unsplash.com/photo-1792409279615-eaa3a880c0f6","url":"https://unsplash.com/photos/cinema-camera-with-mounted-led-light-j7GbQOQ6aAk","by":"DP Singh Bhullar"},{"name":"Fotografía","desc":"Retratos, producto y fotografía editorial.","src":"https://images.unsplash.com/photo-1735558427078-43aa416a3145","url":"https://unsplash.com/photos/a-mountain-covered-in-clouds-at-sunset-W6v2XvKpytk","by":"Claudio Schwarz"},{"name":"Sonido","desc":"Foley, diseño sonoro y mezcla.","src":"https://images.unsplash.com/photo-1608333195448-88210e9e444f","url":"https://unsplash.com/photos/a-sound-mixing-console-in-a-recording-studio-JMVDrEfp9Q0","by":"Emily Lewis"},{"name":"Motion & VFX","desc":"Animación de marcas y composición digital.","src":"https://images.unsplash.com/photo-1771226285018-a90565c798f8","url":"https://unsplash.com/photos/abstract-colorful-lines-flowing-outwards-from-a-central-point-cD2GG_9lai8","by":"Puscas Adryan"}];
+const software=[["Premiere Pro","https://upload.wikimedia.org/wikipedia/commons/4/40/Adobe_Premiere_Pro_CC_icon.svg"],["After Effects","https://upload.wikimedia.org/wikipedia/commons/c/cb/Adobe_After_Effects_CC_icon.svg"],["Photoshop","https://upload.wikimedia.org/wikipedia/commons/a/af/Adobe_Photoshop_CC_icon.svg"],["Illustrator","https://upload.wikimedia.org/wikipedia/commons/f/fb/Adobe_Illustrator_CC_icon.svg"],["Audition","https://upload.wikimedia.org/wikipedia/commons/0/0e/Adobe_Audition_CC_icon_%282020%29.svg"],["DaVinci Resolve","https://upload.wikimedia.org/wikipedia/commons/9/90/DaVinci_Resolve_17_logo.svg"]];
+function showProduction(){
+ document.querySelector('#gallery-title').textContent='Producción';
+ document.querySelector('#gallery-status').textContent='Imágenes de referencia';
+ gallery.className='gallery production';
+ gallery.innerHTML='<div class="areas"></div><section class="software"><h2>Software</h2><ul></ul></section>';
+ productionAreas.forEach((area,i)=>{
+  const card=document.createElement('button');
+  card.className='area'+(i===3?' fx':'');
+  card.setAttribute('aria-label','Ver '+area.name);
+  card.innerHTML='<img alt="" src="'+area.src+'?auto=format&w=1250&q=82"><span><strong>'+area.name+'</strong><small>'+area.desc+'</small></span><span class="expand" aria-hidden="true">↗</span>';
+  if(i===1)card.insertAdjacentHTML('beforeend','<img alt="" class="second" src="https://images.unsplash.com/photo-1760165276068-22913e126b24?auto=format&w=1250&q=82">');
+  if(i===2)card.insertAdjacentHTML('beforeend','<span class="wave" aria-hidden="true">'+Array.from({length:29},(_,k)=>'<i style="animation-delay:-'+((k*37)%135)/100+'s"></i>').join('')+'</span>');
+  card.onclick=()=>{
+   lastTrigger=card;
+   const img=document.querySelector('#detail-img');
+   img.src=card.querySelector('img').src;img.alt=area.name;
+   document.querySelector('#detail-title').textContent=area.name;
+   const d=document.querySelector('#detail-desc');
+   d.textContent=area.desc+' Imágenes de referencia de ';
+   const source=document.createElement('a');source.href=area.url;source.textContent=area.by;source.target='_blank';source.rel='noopener';d.append(source);
+   if(i===1){const second=source.cloneNode();second.href='https://unsplash.com/photos/rainy-city-street-at-night-with-glowing-neon-signs-G0KVzxBb2xo';second.textContent='Cuvii';d.append(' y ',second)}
+   d.append(' en Unsplash.');
+   dialog.showModal();
+  };
+  gallery.querySelector('.areas').append(card);
+ });
+ for(const [name,url] of software){
+  const li=document.createElement('li');
+  const logo=document.createElement('img');logo.alt='';logo.src=url;
+  li.append(logo,name);gallery.querySelector('.software ul').append(li);
+ }
+}
+function drawGallery(){gallery.classList.remove('prints','production');if(active==='Producción'){showProduction();return;}if(active==='Impresión 3D'){printPortfolio();return;}document.querySelector('#gallery-title').textContent=active;gallery.replaceChildren();const keys=content[active]||[];gallery.classList.toggle('empty',!keys.length);document.querySelector('#gallery-status').textContent=keys.length?'Muestras visuales provisionales':'Pendiente de contenido';if(!keys.length){const empty=document.createElement('div');empty.className='empty-note';const h=document.createElement('h3');h.textContent=active;const p=document.createElement('p');p.textContent=emptyMessages[active];empty.append(h,p);gallery.append(empty);return;}for(const i of keys){const item=items[i],button=document.createElement('button');button.className='tile '+item.class;button.setAttribute('aria-label','Ver '+item.title);const img=document.createElement('img');img.src=item.src;img.alt=item.title;const caption=document.createElement('div');caption.className='tile-caption';const title=document.createElement('span'),small=document.createElement('small'),b=document.createElement('b');small.textContent=item.type;b.textContent=item.title;title.append(small,b);const icon=document.createElement('span');icon.className='expand';icon.textContent='↗';icon.setAttribute('aria-hidden','true');caption.append(title,icon);button.append(img,caption);button.addEventListener('click',()=>{lastTrigger=button;const image=document.querySelector('#detail-img');image.src=item.src;image.alt=item.title;document.querySelector('#detail-title').textContent=item.title;document.querySelector('#detail-desc').textContent=item.desc;dialog.showModal();});gallery.append(button)}}
 prev.addEventListener('click',()=>{start=(start+sections.length-groupSize)%sections.length;drawNav()});next.addEventListener('click',()=>{start=(start+groupSize)%sections.length;drawNav()});document.querySelector('#close').addEventListener('click',()=>dialog.close());dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close()});dialog.addEventListener('close',()=>lastTrigger?.focus());drawNav();drawGallery();
 </script>
 </body>
