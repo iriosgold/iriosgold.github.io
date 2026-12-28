@@ -219,16 +219,35 @@ html{scroll-padding-top:var(--bar)}
 
 .gallery.design{display:block}
 .gallery-header:has(+.design) h2,.design h2{font-size:clamp(25px,3vw,36px);letter-spacing:-.045em;line-height:1.15;margin:0}
-.design-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0}
-.design-tabs button{border-radius:30px;border:1px solid #ffffff38;background:transparent;padding:9px 15px;font-size:13px;font-weight:600}
-.design-tabs button:hover{border-color:var(--teal)}
-.design-tabs [aria-pressed=true]{background:var(--cream);color:var(--coal)}
-.design-grid,.brand-grid{display:grid;gap:32px 20px;grid-template-columns:repeat(3,minmax(0,1fr))}
-.design .print-frame{aspect-ratio:16/10}
-.design .own img{object-fit:contain}
-.design .own{background:#232322}
-.design .print-name{font-size:19px;margin-top:14px}
-.design .print-card:hover .print-name{color:var(--cream)}
+.design-layout{display:grid;grid-template-columns:minmax(218px,23%) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start;margin-top:30px}
+.service-list{display:grid;align-content:start}
+.service-list button,.design-mosaic button,.service-toggle{background:none;border:0;padding:0;text-align:left}
+.service-list button,.service-toggle{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:clamp(38px,3.45vw,48px);font-size:clamp(14px,1.15vw,16px);font-weight:550;letter-spacing:-.025em;color:#deded8;transition:color .18s}
+.service-list button::after,.service-toggle::after{content:'';border-left:5px solid currentColor;border-top:4px solid transparent;border-bottom:4px solid transparent;opacity:.48}
+.service-list button:is(:hover,:focus-visible,.linked){color:var(--cream)}
+.service-list button:is(:hover,:focus-visible,.linked)::after{opacity:1}
+.service-toggle{display:none}
+.design-mosaic{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr));aspect-ratio:1;gap:clamp(7px,1vw,14px)}
+.design-mosaic button{position:relative;overflow:hidden;min-height:0;border-radius:12px;background:#242423}
+.design-mosaic button:nth-child(3){grid-area:1/3/3/4}
+.design-mosaic button:last-child{grid-column:1/-1}
+.design-mosaic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .35s ease}
+.design-mosaic button:is(:hover,:focus-visible,.linked) img{transform:scale(1.035)}
+.design-mosaic button::after{content:attr(aria-label);position:absolute;inset:auto 0 0;padding:42px 14px 13px;background:linear-gradient(transparent,#000c);color:white;font-size:14px;font-weight:650;opacity:0;transition:opacity .18s}
+.design-mosaic button:is(:hover,:focus-visible,.linked)::after{opacity:1}
+.brand-grid{display:grid}
+@media(max-width:900px){
+ .design-layout{grid-template-columns:1fr;gap:16px;margin-top:16px}
+ .service-toggle{display:flex;width:100%;min-height:46px;border-block:1px solid var(--line);color:var(--cream)}
+ .service-toggle::after{transform:rotate(90deg)}
+ .service-toggle[aria-expanded=true]::after{transform:rotate(-90deg)}
+ .service-toggle[aria-expanded=false]+.service-list{display:none}
+ .service-list{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:26px}
+ .service-list button{min-height:44px}
+ .design-mosaic button{border-radius:8px}
+}
+@media(max-width:520px){.service-list{grid-template-columns:1fr}.design-mosaic button::after{display:none}}
+@media(prefers-reduced-motion:reduce){.design-mosaic img,.design-mosaic button::after{transition:none}}
 .design section{border-top:1px solid var(--line);margin-top:44px;padding-top:32px}
 .design .brand-grid{grid-template-columns:repeat(4,minmax(0,1fr));margin-top:22px;gap:14px}
 .brand-grid img{width:100%;aspect-ratio:1;object-fit:contain;background:#232322;border-radius:14px}
@@ -239,8 +258,8 @@ html{scroll-padding-top:var(--bar)}
 .design details p{margin:9px 0 0;max-width:75ch;color:#ccc}
 .design .software ul{grid-template-columns:repeat(2,1fr);max-width:300px}
 .design .software h2{font-size:21px;margin-bottom:22px}
-@media(max-width:920px){.design-grid,.design .brand-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:600px){.design-grid{grid-template-columns:1fr;gap:24px}.design-tabs{gap:6px;margin:18px 0}.design-tabs button{font-size:12px;padding:9px 12px}.design .print-note{font-size:14px}.design .print-name{font-size:18px}.gallery-header:has(+.design){align-items:center;flex-wrap:wrap}}
+@media(max-width:920px){.design .brand-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.gallery-header:has(+.design){align-items:center;flex-wrap:wrap}}
 .viewer{position:relative;isolation:isolate;overflow:hidden;background:#151515;touch-action:pan-y pinch-zoom}
 .viewer .dialog-image{height:min(60vh,78vw,600px);object-fit:contain}
 .viewer .zoom{transform:scale(1.85)}
@@ -268,7 +287,7 @@ html:lang(ko) .hero h1{letter-spacing:-.045em}
 html:lang(ko) .hero .statement strong{white-space:normal}
 @media(max-height:600px),(max-width:600px){.languages{top:max(8px,env(safe-area-inset-top))}.hero{padding-top:60px}}
 
-.design .archive{margin:0 0 36px;padding:0 0 32px;border:0;border-bottom:1px solid var(--line)}
+.design .archive{margin-top:48px}
 .archiveTitle{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin:0 0 18px}
 .archiveTitle small,.reelInfo{font-size:12px;color:#c9c9c4}
 .reels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
@@ -388,6 +407,8 @@ body:has(#inquiry[open]){overflow:hidden}
 <output aria-live="polite" aria-atomic="true"></output></div><div class="dialog-text"><div><h2 id="detail-title"></h2><p id="detail-desc"></p></div><button class="close" id="close" aria-label="Cerrar vista">×</button></div></dialog>
 <script>
 const messages={
+'Servicios de diseño':['Design services','디자인 서비스'],
+
 'Cortometraje universitario':['Student short film','대학 단편 영화'],
 'Clip 01':['Clip 01','클립 01'],
 'Clip 02':['Clip 02','클립 02'],
@@ -1064,7 +1085,7 @@ const messages={
 };
 const locales=['es-419','en','ko'];
 const toggle=document.querySelector('#language-toggle'), languageList=document.querySelector('#languages');
-let locale='es-419',selectedFilter=0;
+let locale='es-419';
 try{const saved=localStorage.getItem('lata.locale');if(locales.includes(saved))locale=saved}catch{}
 function t(key){return messages[key]?.[locales.indexOf(locale)-1]??key}
 function actionLabel(key,title){return locale==='ko'?t(title)+(key==='Ver'?' 보기':' 확대'):locale==='en'?(key==='Ver'?'View ':'Enlarge ')+t(title):key+' '+title}
@@ -1571,8 +1592,11 @@ function showDesign(){
  document.querySelector('#gallery-title').textContent=t('Diseño gráfico');
  document.querySelector('#gallery-status').textContent=t('Servicios e imágenes de referencia');
  gallery.className='gallery design';
- gallery.innerHTML=`<div class="design-tabs" role="group" aria-label="${t('Filtrar servicios')}"></div>
- <section class="archive"></section><div class="design-grid"></div>
+ gallery.innerHTML=`<div class="design-layout">
+ <div><button class="service-toggle" aria-expanded="false" aria-controls="service-list">${t('Servicios de diseño')}</button>
+ <div id="service-list" class="service-list" role="group" aria-label="${t('Servicios de diseño')}"></div></div>
+ <div class="design-mosaic"></div></div>
+ <section class="archive"></section>
  <section><h2>${t('Identidad de LATA')}</h2><div class="brand-grid"></div></section>
  <section><h2>${t('Preparación de archivos')}</h2>
  <details><summary>${t('Imprenta y gran formato')}</summary><p>${t('Para preparar el arte necesitamos las medidas finales, el soporte y las indicaciones de la imprenta. Ajustamos el perfil de color, la resolución y los sangrados antes de exportar el PDF.')}</p></details>
@@ -1580,37 +1604,34 @@ function showDesign(){
  <details><summary>${t('Web y redes sociales')}</summary><p>${t('Exportamos en RGB con las dimensiones de cada plataforma. Usamos SVG para gráficos escalables, PNG para transparencias y JPG o WebP para fotografías.')}</p></details></section>
  <section class="software"><h2>${t('Software')}</h2><ul></ul></section>`;
  renderArchive(gallery.querySelector('.archive'));
- const tabs=gallery.querySelector('.design-tabs'),grid=gallery.querySelector('.design-grid');
-
-
-
-
-
-
-
-
- function filter(index){selectedFilter=index;
-   const block=gallery.querySelector('.archive');
-   block.hidden=index!==0&&index!==5;
-   Array.from(tabs.children).forEach((b,i)=>b.setAttribute('aria-pressed',String(i===index)));
-   grid.replaceChildren();
-   for(const p of designServices){
-    if(index && p.cat!==index-1)continue;
-    const b=document.createElement('button');b.className='print-card';
-    b.innerHTML='<span class="print-frame"><img alt=""></span><b class="print-name">' + t(p.title) + '<span aria-hidden="true">↗</span></b><span class="print-note">' + t(p.short) + '</span>';
-    const img=b.querySelector('img');
-    if(p.src){
-      img.onerror=()=>{img.onerror=null;img.src=p.src};
-      img.src=p.src+'?auto=format&fit=max&w=960&q=82';
-    }else{img.parentElement.classList.add('own');img.src=items[p.asset].src}
-    b.onclick=()=>openViewer(b,p,img.src);
-    grid.append(b);
-   }
+ const list=gallery.querySelector('.service-list'),mosaic=gallery.querySelector('.design-mosaic');
+ const menu=gallery.querySelector('.service-toggle');
+ menu.onclick=()=>menu.setAttribute('aria-expanded',String(menu.getAttribute('aria-expanded')!=='true'));
+ const source=p=>p.src?p.src+'?auto=format&fit=max&w=960&q=82':items[p.asset].src;
+ for(const p of designServices){
+   const link=document.createElement('button');
+   link.textContent=t(p.title);
+   link.setAttribute('aria-haspopup','dialog');
+   link.onclick=()=>openViewer(link,p,source(p));
+   list.append(link);
  }
- ['Todo','Marca y punto de venta','Impresos y empaques','Rotulación','Digital','Ilustración y retoque'].forEach((name,i)=>{
-   const b=document.createElement('button');b.textContent=t(name);b.onclick=()=>filter(i);tabs.append(b);
- });
- filter(selectedFilter);
+ // Cuatro cuadrados, una pieza vertical y una panorámica.
+ for(const index of [0,1,3,7,5,6]){
+   const p=designServices[index],link=list.children[index];
+   const tile=document.createElement('button'),img=new Image();
+   tile.setAttribute('aria-label',t(p.title));
+   tile.setAttribute('aria-haspopup','dialog');
+   img.alt='';
+   if(p.src)img.onerror=()=>{img.onerror=null;img.src=p.src};
+   img.src=source(p);
+   tile.append(img);
+   tile.onclick=()=>openViewer(tile,p,img.src);
+   for(const [from,to] of [[link,tile],[tile,link]]){
+     from.onmouseenter=from.onfocus=()=>to.classList.add('linked');
+     from.onmouseleave=from.onblur=()=>to.classList.remove('linked');
+   }
+   mosaic.append(tile);
+ }
  for(const i of [0,2,4,7]){
    const item=items[i],b=document.createElement('button');
    b.innerHTML='<img alt=""><span>' + t(item.title) + ' ↗</span>';
